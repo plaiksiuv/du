@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poker Club — Play with the best</title>
+<meta name="description" content="A real poker atmosphere, compelling hands and a community of players. Discover a new format of online poker.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Play poker? Play with the best.">
+<meta property="og:description" content="A real poker atmosphere, compelling hands and a community of players.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2704938816591826');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2704938816591826&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
+
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --fg:#f3f1ec;
+    --muted:#8c8983;
+    --soft:#b9b5ae;
+    --line:rgba(243,241,236,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:"Inter Tight",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .page{
+    position:relative;
+    min-height:100svh;
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    padding:clamp(20px,4vw,48px);
+    padding-bottom:max(clamp(20px,4vw,48px), env(safe-area-inset-bottom));
+  }
+  .bg-suit{
+    position:absolute;
+    right:-6vw; top:50%;
+    transform:translateY(-50%);
+    font-size:clamp(320px,62vw,880px);
+    line-height:1;
+    color:rgba(243,241,236,.025);
+    pointer-events:none;
+    user-select:none;
+  }
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    position:relative;z-index:1;
+  }
+  .mark{display:flex;align-items:center;gap:10px;color:var(--fg)}
+  .mark span{font-size:16px}
+
+  main{
+    align-self:center;
+    max-width:920px;
+    padding:clamp(48px,10vh,120px) 0;
+    position:relative;z-index:1;
+  }
+  h1{
+    font-weight:600;
+    font-size:clamp(44px,8.4vw,112px);
+    line-height:.98;
+    letter-spacing:-.035em;
+  }
+  h1 .l1{display:block}
+  h1 .l2{
+    display:block;
+    font-family:"Instrument Serif",Georgia,serif;
+    font-style:italic;
+    font-weight:400;
+    letter-spacing:-.015em;
+    color:var(--soft);
+    margin-top:.06em;
+  }
+  .lead{
+    margin-top:clamp(24px,3.5vw,40px);
+    max-width:36ch;
+    font-size:clamp(16px,1.55vw,19px);
+    line-height:1.6;
+    color:var(--muted);
+  }
+  .cta{
+    margin-top:clamp(32px,4.5vw,52px);
+    display:inline-flex;align-items:center;gap:16px;
+    padding:19px 30px;
+    background:var(--fg);color:var(--bg);
+    border-radius:999px;
+    font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+    text-decoration:none;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .cta svg{transition:transform .25s ease}
+  .cta:hover{background:#fff;transform:translateY(-1px)}
+  .cta:hover svg{transform:translateX(4px)}
+  .cta:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+
+  footer{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:20px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);
+    position:relative;z-index:1;
+  }
+  .suits{letter-spacing:.5em}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}.d4{animation-delay:.46s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
+
+  @media (max-width:560px){
+    .cta{display:flex;justify-content:center;width:100%}
+    .suits{display:none}
+    footer{justify-content:center}
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="bg-suit" aria-hidden="true">♠</div>
+
+    <header class="reveal d1">
+      <div class="mark"><span>♠</span>Poker Club</div>
+      <div>18+</div>
+    </header>
+
+    <main>
+      <h1 class="reveal d2">
+        <span class="l1">Play poker?</span>
+        <span class="l2">Play with the best.</span>
+      </h1>
+
+      <p class="lead reveal d3">
+        A real poker atmosphere, compelling hands and a community of players. Discover a new format of online poker.
+      </p>
+
+      <a class="cta reveal d4" id="join" href="https://t.me/+9WSPKpf-IFpiZjcy" rel="noopener">
+        Join the Poker Club
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </main>
+
+    <footer class="reveal d4">
+      <span class="suits" aria-hidden="true">♠ ♥ ♦ ♣</span>
+      <span>18+ · Play responsibly</span>
+    </footer>
+  </div>
+
+<script>
+  document.getElementById('join').addEventListener('click', function (e) {
+    var url = this.href;
+    if (typeof fbq === 'function') {
+      e.preventDefault();
+      fbq('track', 'Lead');
+      setTimeout(function () { window.location.href = url; }, 350);
+    }
+  });
+</script>
+</body>
+</html>
